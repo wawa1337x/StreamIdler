@@ -1,4 +1,4 @@
-# StreamIdler for Sunbird
+# Stream Idler for Sunbird
 
 > ⚠️ **Vibecoded + unofficial.** Written with AI. Streaming-badge tools can get your account warned or banned. Use an account you can afford to lose.
 
