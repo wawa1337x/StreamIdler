@@ -6,7 +6,7 @@
   "license": "GPL-3.0-or-later",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/YOUR-USER/StreamIdler.git"
+    "url": "git+https://github.com/wawa1337x/StreamIdler.git"
   },
   "type": "module",
   "scripts": {

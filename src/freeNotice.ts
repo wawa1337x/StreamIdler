@@ -20,8 +20,8 @@ const ORIGINAL_REPO = "https://github.com/LostMorality/cordmuffin";
 // Gives the app a moment to finish loading before a dialog goes on top of it.
 const SHOW_AFTER_MS = 8_000;
 
-// package.json keeps the YOUR-USER placeholder until the repository is published, and a placeholder is never shown.
-const PORT_REPO = __REPO_URL__.includes("YOUR-USER") ? "" : __REPO_URL__;
+// The repository from package.json; empty when it has none, and then only the original's page is named.
+const PORT_REPO = __REPO_URL__;
 const OFFICIAL_REPO = PORT_REPO || ORIGINAL_REPO;
 
 export function freeNoticeText(): string {

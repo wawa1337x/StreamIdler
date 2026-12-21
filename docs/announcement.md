@@ -14,9 +14,9 @@ StreamIdler follows your Go Live to your own second account, counts the time it 
 
 ## Install
 Option 1 (auto-updates): Settings → Sunbird → add a plugin repository:
-YOUR-USER/StreamIdler
+wawa1337x/StreamIdler
 Option 2: install from URL:
-https://raw.githubusercontent.com/YOUR-USER/StreamIdler/main/stream-idler.js
+https://raw.githubusercontent.com/wawa1337x/StreamIdler/main/stream-idler.js
 Option 3: download stream-idler.js from the release and install from file.
 Then: turn it on → open its settings → paste your partner account ID (not needed in Friends mode) → turn on I understand the risk → press Check tracking and badge. If it says analytics are blocked, turn off the bundled No Telemetry plugin.
 
@@ -25,6 +25,6 @@ Then: turn it on → open its settings → paste your partner account ID (not ne
 - gateway: voice and stream events
 
 ## Links
-Repo + full README: https://github.com/YOUR-USER/StreamIdler
-Release: https://github.com/YOUR-USER/StreamIdler/releases/latest
+Repo + full README: https://github.com/wawa1337x/StreamIdler
+Release: https://github.com/wawa1337x/StreamIdler/releases/latest
 -# Port of cordmuffin's StreamIdler by LostMorality and contributors. Not affiliated with Discord, Sunbird or Equicord. Bugs → GitHub issues.

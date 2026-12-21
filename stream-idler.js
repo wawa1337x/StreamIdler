@@ -1627,7 +1627,7 @@
   var AUTHOR = "nolifepops";
   var ORIGINAL_REPO = "https://github.com/LostMorality/cordmuffin";
   var SHOW_AFTER_MS = 8e3;
-  var PORT_REPO = "https://github.com/YOUR-USER/StreamIdler".includes("YOUR-USER") ? "" : "https://github.com/YOUR-USER/StreamIdler";
+  var PORT_REPO = "https://github.com/wawa1337x/StreamIdler";
   var OFFICIAL_REPO = PORT_REPO || ORIGINAL_REPO;
   function freeNoticeText() {
     return [

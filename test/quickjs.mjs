@@ -269,7 +269,7 @@ await step("/streamidler about shows it again, and Official GitHub falls back to
     assert.equal(r.done, true, r.error);
     assert.deepEqual(r.replies, []);
     assert.equal(parsed("dialogs").filter(d => d.title === "StreamIdler is free").length, 2);
-    const official = repoUrl && !repoUrl.includes("YOUR-USER") ? repoUrl : "https://github.com/LostMorality/cordmuffin";
+    const official = repoUrl || "https://github.com/LostMorality/cordmuffin";
     assert.deepEqual(parsed("copied"), [official]);
     assert.ok(parsed("toasts").includes("Link copied"));
     evaluate("__choice = 0; 0");

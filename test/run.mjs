@@ -1731,8 +1731,8 @@ test("status box: a host that answers at once with the same button doesn't loop 
 // ---------------------------------------------------------------------------------------------------------------
 
 const ORIGINAL = "https://github.com/LostMorality/cordmuffin";
-// What package.json names decides what the committed bundle shows: nothing while it still says YOUR-USER.
-const PORT = repoUrl.includes("YOUR-USER") ? "" : repoUrl;
+// What package.json names decides what the committed bundle shows.
+const PORT = repoUrl;
 const OFFICIAL = PORT || ORIGINAL;
 const noticeDialogs = w => w.dialogs.filter(d => d.title === "StreamIdler is free");
 
@@ -1763,7 +1763,7 @@ test("free notice: shown once, a few seconds after the first start, and never ag
     assert.match(notice.message, /Only download it from its official GitHub page\./);
     assert.match(notice.message, /token stealer/);
     assert.ok(notice.message.includes(`The original: ${ORIGINAL}`));
-    assert.ok(!notice.message.includes("YOUR-USER"), "a placeholder is never shown");
+    assert.ok(notice.message.includes(`This port: ${PORT}`), "the port's own address is named");
     assert.equal(w.storage.get("notice.free"), true);
     assert.equal(w.opened.length + w.copied.length, 0, "\"I understand\" opens nothing");
     await w.advance(3 * HOUR);
@@ -1814,12 +1814,12 @@ test("free notice: the repository named in package.json is shown and opened, a p
     assert.ok(notice.message.includes(`The original: ${ORIGINAL}`));
     assert.deepEqual(Array.from(named.opened), [mine]);
 
-    for (const url of ["https://github.com/YOUR-USER/StreamIdler", ""]) {
+    for (const url of [""]) {
         const unset = makeWorld({ freeNotice: true, code: await bundleWithRepo(url) });
         unset.answerChoose(1);
         await unset.advance(9000);
         const text = noticeDialogs(unset)[0].message;
-        assert.ok(!text.includes("YOUR-USER") && !text.includes("This port"), `"${url}" is not shown`);
+        assert.ok(!text.includes("This port"), `no port address without a repository`);
         assert.ok(text.includes(`The original: ${ORIGINAL}`));
         assert.deepEqual(Array.from(unset.opened), [ORIGINAL], "the original's page is the official one until this port has its own");
     }

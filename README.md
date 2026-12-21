@@ -37,16 +37,16 @@ Details of what happened to each module are in [docs/porting-notes.md](docs/port
 Option 1 (auto-updates): Settings → Sunbird → add a plugin repository:
 
 ```
-YOUR-USER/StreamIdler
+wawa1337x/StreamIdler
 ```
 
 Option 2: install from URL:
 
 ```
-https://raw.githubusercontent.com/YOUR-USER/StreamIdler/main/stream-idler.js
+https://raw.githubusercontent.com/wawa1337x/StreamIdler/main/stream-idler.js
 ```
 
-Option 3: download `stream-idler.js` from the [latest release](https://github.com/YOUR-USER/StreamIdler/releases/latest) and install from file.
+Option 3: download `stream-idler.js` from the [latest release](https://github.com/wawa1337x/StreamIdler/releases/latest) and install from file.
 
 Then: turn it on → open its settings → paste your **partner account ID** (Developer Mode, right-click the account, Copy User ID; not needed in Friends mode) → turn on **I understand the risk** → press **Check tracking and badge**.
 
@@ -155,7 +155,7 @@ npm run check     # typecheck, build, tests
 - `npm run typecheck` downloads Sunbird's `phoenix.d.ts` (pinned in `tools/fetch-types.mjs`) and checks `src/` against the real plugin API
 - `npm test` runs the bundle in a mock Sunbird runtime (`test/run.mjs`: fake clock, Discord and analytics channel, about 90 scenarios) and then in a real QuickJS engine (`test/quickjs.mjs`)
 - A release is a tag `v<version>` (matching `package.json`): the workflow attaches `stream-idler.js` and `external.json`, which is what **Option 1** reads
-- Before publishing, replace `YOUR-USER` everywhere, `package.json`'s `repository` included: the free notice shows that address. Then run `npm run build` and commit the new `stream-idler.js`, or `npm run build:check` (and the release) fails. Until then the notice only names the original's page
+- After changing the repository address in `package.json`, run `npm run build` and commit the new `stream-idler.js`, or `npm run build:check` (and the release) fails. The free notice shows that address
 
 ## Credits and license
 

@@ -47,7 +47,7 @@ cordmuffin's StreamIdler added `freeNotice.ts` (and one call to it at the start 
 
 - `DataStore` became `phoenix.storage` (key `notice.free`), `Alerts.show` became `phoenix.ui.choose` with the buttons *I understand* and *Official GitHub*, and `onceReady` became a short wait of eight seconds after the start, so the dialog doesn't land on an app that is still loading. The notice is marked as seen once the dialog was shown, however it was closed; if it couldn't be shown it comes again at the next start
 - `VencordNative.openExternal` became `phoenix.ui.openUrl`, which Phoenix only has on desktop for now; elsewhere the link is copied with `phoenix.ui.copy` and a toast says so. The links are also written in the dialog's text
-- The text follows the original's, but it names this port and the original, and doesn't say that nobody may sell the plugin (the GPL allows selling copies; the scam is the point). This port's address comes from `package.json` (`repository`) through a build-time constant, and is left out of the text while it still says `YOUR-USER`
+- The text follows the original's, but it names this port and the original, and doesn't say that nobody may sell the plugin (the GPL allows selling copies; the scam is the point). This port's address comes from `package.json` (`repository`) through a build-time constant
 - Not needed here: the global flag that stopped several cordmuffin plugins from each showing it, and the web-build check
 - Added: `/streamidler about` shows the notice again (or prints it in the chat if no dialog can be shown), since a plugin can't easily clear its own storage to see it a second time
 
