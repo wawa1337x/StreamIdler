@@ -1,0 +1,22 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Checks src/ against Sunbird's phoenix.d.ts (downloaded, pinned in tools/fetch-types.mjs).
+      - run: npm run typecheck
+      # stream-idler.js is committed for the raw-URL install and must match src/.
+      - run: npm run build:check
+      - run: node --check stream-idler.js
+      - run: npm test

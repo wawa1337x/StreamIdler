@@ -1,0 +1,36 @@
+{
+  "name": "streamidler",
+  "version": "0.3.0",
+  "private": true,
+  "description": "StreamIdler for Sunbird (Discord Phoenix): Streaming badge helper, port of cordmuffin's StreamIdler",
+  "license": "GPL-3.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YOUR-USER/StreamIdler.git"
+  },
+  "type": "module",
+  "scripts": {
+    "types": "node tools/fetch-types.mjs --force",
+    "typecheck": "node tools/fetch-types.mjs && tsc --noEmit",
+    "build": "node tools/build.mjs",
+    "build:check": "node tools/build.mjs --check",
+    "test": "node test/run.mjs && node test/quickjs.mjs",
+    "check": "npm run typecheck && npm run build && npm test",
+    "index": "node tools/make-index.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "typescript": "5.9.3",
+    "quickjs-emscripten": "0.31.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "sunbird",
+    "discord",
+    "phoenix",
+    "plugin",
+    "streaming-badge"
+  ]
+}
